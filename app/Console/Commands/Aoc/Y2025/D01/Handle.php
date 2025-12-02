@@ -11,7 +11,7 @@ class Handle extends Command
      *
      * @var string
      */
-    protected $signature = 'aoc:2025:01 {input}';
+    protected $signature = 'aoc:2025:01 {input} {--second}';
 
     /**
      * The console command description.
@@ -26,6 +26,8 @@ class Handle extends Command
     public function handle()
     {
         $fileName = $this->argument('input');
+        $isSecond = $this->option('second');
+
         $input = file_get_contents(base_path('/input/2025/01/' . $fileName));
 
         $matches = [];
@@ -40,20 +42,33 @@ class Handle extends Command
             $direction = $matches[1][$key];
             $distance = $matches[2][$key];
 
-            $location = match ($direction) {
-                'L' => ($location - $distance),
-                'R' => ($location + $distance),
-            };
-
-            while ($location < 0) {
-                $location += 100;
+            if ($direction === 'L') {
+                for ($i = 0; $i < $distance; $i++) {
+                    $location--;
+                    if ($location < 0) {
+                        $location = 99;
+                    }
+                    if ($isSecond && $location === 0) {
+                        $counter++;
+                    }
+                }
             }
 
-            while ($location > 99) {
-                $location -= 100;
+            if ($direction === 'R') {
+                for ($i = 0; $i < $distance; $i++) {
+                    $location++;
+                    if ($location > 99) {
+                        $location = 0;
+                    }
+                    if ($isSecond && $location === 0) {
+                        $counter++;
+                    }
+                }
             }
 
-            if ($location === 0) $counter++;
+            if (!$isSecond && $location === 0) {
+                $counter++;
+            }
 
             $this->info("The dial is rotated $match to point at $location.");
         }
