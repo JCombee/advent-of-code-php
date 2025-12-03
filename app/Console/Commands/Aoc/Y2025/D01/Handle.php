@@ -2,33 +2,14 @@
 
 namespace App\Console\Commands\Aoc\Y2025\D01;
 
-use Illuminate\Console\Command;
+use App\AocAbstract;
 
-class Handle extends Command
+class Handle extends AocAbstract
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'aoc:2025:01 {input} {--second}';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Advent of Code Y2025 Day 01';
-
-    /**
-     * Execute the console command.
-     */
     public function handle()
     {
-        $fileName = $this->argument('input');
-        $isSecond = $this->option('second');
-
-        $input = file_get_contents(base_path('/input/2025/01/' . $fileName));
+        $input = $this->getFileContents();
+        $isSecond = $this->isSecond();
 
         $matches = [];
         preg_match_all('/([LR]{1})(\d*)/', $input, $matches);
